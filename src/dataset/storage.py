@@ -116,17 +116,34 @@ class DatasetStorage:
     def spectrogram_path(
         self,
         recording: BirdRecording,
+        spectrogram_type: str,
     ) -> Path:
         """
-        Path to the spectrogram image.
+        Path to the spectrogram PNG.
         """
 
         directory = self._taxonomy_directory(
-            self.spectrogram_directory,
+            self.spectrogram_directory / spectrogram_type / "png",
             recording,
         )
 
         return directory / f"{recording.id}.png"
+
+    def spectrogram_numpy_path(
+        self,
+        recording: BirdRecording,
+        spectrogram_type: str,
+    ) -> Path:
+        """
+        Path to the spectrogram Numpy array.
+        """
+
+        directory = self._taxonomy_directory(
+            self.spectrogram_directory / spectrogram_type / "numpy",
+            recording,
+        )
+
+        return directory / f"{recording.id}.npy"
 
     def feature_path(
         self,
@@ -167,3 +184,5 @@ class DatasetStorage:
         """
 
         return self.model_directory / filename
+
+    
